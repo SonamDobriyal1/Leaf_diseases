@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeafShield | Leaf Disease Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body class="min-h-screen text-slate-900 antialiased">
+    <div class="backdrop"></div>
+    <header class="relative z-10">
+      <nav class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-emerald-500/90 text-white flex items-center justify-center text-lg font-semibold">
+            LS
+          </div>
+          <div>
+            <p class="text-lg font-semibold tracking-tight">LeafShield</p>
+            <p class="text-xs text-slate-500">Crop health intelligence</p>
+          </div>
+        </div>
+        <div class="hidden items-center gap-6 text-sm text-slate-600 md:flex">
+          <span>Real-time diagnosis</span>
+          <span>Field-ready</span>
+          <span>Fast & accurate</span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative z-10">
+      <section class="mx-auto grid w-full max-w-6xl gap-10 px-6 pb-16 pt-6 lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+            Leaf disease detection
+          </div>
+          <h1 class="text-4xl font-semibold leading-tight text-slate-900 md:text-5xl">
+            Diagnose leaf diseases in seconds with a production-ready workflow.
+          </h1>
+          <p class="text-lg text-slate-600">
+            Upload a leaf image to receive a model-backed prediction instantly. Built for agronomists, farmers, and
+            researchers who need clarity in the field.
+          </p>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div class="stat-card">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Latency</p>
+              <p class="text-2xl font-semibold text-slate-900">&lt; 3s</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Input</p>
+              <p class="text-2xl font-semibold text-slate-900">Image</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Output</p>
+              <p class="text-2xl font-semibold text-slate-900">Disease class</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card p-8">
+          <div class="space-y-6">
+            <div>
+              <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Upload scan</p>
+              <h2 class="mt-2 text-2xl font-semibold text-slate-900">Get prediction</h2>
+            </div>
+            <form id="predict-form" class="space-y-4">
+              <label
+                for="image-input"
+                class="upload-area flex cursor-pointer flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-emerald-200 bg-white/70 px-6 py-10 text-center transition"
+              >
+                <input id="image-input" name="file" type="file" accept="image/*" class="hidden" />
+                <div class="upload-icon">
+                  <span class="text-lg">+</span>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-800">Drop or browse your leaf image</p>
+                  <p class="text-xs text-slate-500">PNG, JPG up to 10MB</p>
+                </div>
+              </label>
+              <div class="flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  class="primary-btn flex-1 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-200 transition hover:bg-emerald-700"
+                >
+                  Analyze leaf
+                </button>
+                <button
+                  id="reset-btn"
+                  type="button"
+                  class="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-800"
+                >
+                  Reset
+                </button>
+              </div>
+            </form>
+            <div class="flex items-center gap-4">
+              <div class="preview-frame">
+                <img id="preview-image" src="" alt="Leaf preview" class="hidden" />
+                <span id="preview-placeholder" class="text-xs text-slate-400">Preview</span>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Prediction</p>
+                <p id="result-text" class="mt-2 text-lg font-semibold text-slate-900">
+                  Upload a leaf image to begin.
+                </p>
+                <p id="result-subtext" class="mt-1 text-xs text-slate-500"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto w-full max-w-6xl px-6 pb-16">
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="feature-card">
+            <p class="text-xs uppercase tracking-[0.2em] text-emerald-700">Field-ready</p>
+            <h3 class="mt-2 text-lg font-semibold text-slate-900">Responsive UI</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Built with Tailwind for fast adaptation to mobile capture and desktop review.
+            </p>
+          </div>
+          <div class="feature-card">
+            <p class="text-xs uppercase tracking-[0.2em] text-emerald-700">Secure</p>
+            <h3 class="mt-2 text-lg font-semibold text-slate-900">Safe data transfer</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Images are sent directly to the prediction API and returned as class results.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 pb-10">
+      <div class="mx-auto w-full max-w-6xl px-6 text-xs text-slate-500">
+        LeafShield &copy; 2025. Powered by your disease classification API.
+      </div>
+    </footer>
+  </body>
+</html>
